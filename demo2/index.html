@@ -31,7 +31,6 @@
     }
 
     body.locked { overflow: hidden; height: 100vh; }
-
     #fx-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 45; }
 
     .audio-pill {
@@ -43,7 +42,6 @@
       font-size: 10px; letter-spacing: 0.14em; cursor: pointer;
     }
 
-    /* Animated Liquid Gold Foil Text */
     .gold-foil {
       background: linear-gradient(120deg, #b88628 0%, #fcf4ba 25%, #d4a63a 50%, #fff3b0 75%, #9f701a 100%);
       background-size: 220% auto;
@@ -51,12 +49,9 @@
       -webkit-text-fill-color: transparent;
       animation: foilShine 5s linear infinite;
     }
-
     @keyframes foilShine { to { background-position: 220% center; } }
 
-    /* =======================================================
-       6-SECOND 3D ENVELOPE UNBOXING + SVG MANDALA DRAW
-       ======================================================= */
+    /* 6-Second 3D Silk Envelope Unboxing */
     #envelope-stage {
       position: fixed; inset: 0; z-index: 60;
       display: grid; place-items: center;
@@ -64,180 +59,88 @@
       background: radial-gradient(circle at 50% 45%, #4b0c16 0%, #1b0206 100%);
       transition: opacity 1.1s var(--ease);
     }
-
     body.opened #envelope-stage { opacity: 0; visibility: hidden; pointer-events: none; }
 
-    .env-wrapper {
-      position: relative;
-      width: min(90vw, 410px);
-      height: 280px;
-      transform-style: preserve-3d;
-      transition: transform 1.6s var(--ease);
-    }
-
+    .env-wrapper { position: relative; width: min(90vw, 410px); height: 280px; transform-style: preserve-3d; transition: transform 1.6s var(--ease); }
     body.step-unseal .env-wrapper { transform: translateY(55px) scale(0.95); }
     body.step-expand .env-wrapper { transform: translateY(120px) scale(1.15); opacity: 0; transition: transform 1.4s var(--ease), opacity 1.2s ease; }
 
-    /* Envelope Back */
-    .env-back {
-      position: absolute; inset: 0;
-      border-radius: 16px;
-      background: linear-gradient(160deg, #5e111d, #36060e);
-      border: 1.5px solid var(--gold);
-      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.75);
-    }
-
-    /* Inner Vellum Card Sliding Up */
+    .env-back { position: absolute; inset: 0; border-radius: 16px; background: linear-gradient(160deg, #5e111d, #36060e); border: 1.5px solid var(--gold); box-shadow: 0 32px 80px rgba(0, 0, 0, 0.75); }
     .env-card {
-      position: absolute;
-      left: 16px; right: 16px; top: 14px; bottom: 14px;
-      border-radius: 14px;
-      background: linear-gradient(180deg, #fcf6e8, #f2e1be);
-      border: 1.5px solid var(--gold);
-      padding: 22px 18px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      z-index: 3;
-      transform: translateY(0);
-      transition: transform 2.2s cubic-bezier(0.2, 0.8, 0.2, 1) 1.2s, box-shadow 1.5s ease 1.2s;
+      position: absolute; left: 16px; right: 16px; top: 14px; bottom: 14px;
+      border-radius: 14px; background: linear-gradient(180deg, #fcf6e8, #f2e1be);
+      border: 1.5px solid var(--gold); padding: 22px 18px; text-align: center;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      z-index: 3; transition: transform 2.2s cubic-bezier(0.2, 0.8, 0.2, 1) 1.2s, box-shadow 1.5s ease 1.2s;
     }
+    body.step-unseal .env-card { transform: translateY(-145px); box-shadow: 0 26px 60px rgba(0, 0, 0, 0.5); }
 
-    body.step-unseal .env-card {
-      transform: translateY(-145px);
-      box-shadow: 0 26px 60px rgba(0, 0, 0, 0.5);
-    }
-
-    .mandala-draw {
-      stroke-dasharray: 420;
-      stroke-dashoffset: 420;
-      transition: stroke-dashoffset 2.4s var(--ease) 1.8s;
-    }
-
+    .mandala-draw { stroke-dasharray: 420; stroke-dashoffset: 420; transition: stroke-dashoffset 2.4s var(--ease) 1.8s; }
     body.step-unseal .mandala-draw { stroke-dashoffset: 0; }
 
-    /* Envelope Front Pocket */
-    .env-front {
-      position: absolute; inset: 0; z-index: 4; pointer-events: none;
-      border-radius: 16px;
-      background: linear-gradient(170deg, transparent 48%, #4b0c16 48.5%, #2f050c 100%);
-      border-bottom: 1.5px solid var(--gold);
-      border-left: 1.5px solid var(--gold);
-      border-right: 1.5px solid var(--gold);
-    }
+    .env-front { position: absolute; inset: 0; z-index: 4; pointer-events: none; border-radius: 16px; background: linear-gradient(170deg, transparent 48%, #4b0c16 48.5%, #2f050c 100%); border-bottom: 1.5px solid var(--gold); border-left: 1.5px solid var(--gold); border-right: 1.5px solid var(--gold); }
+    .env-flap { position: absolute; top: 0; left: 0; right: 0; height: 58%; z-index: 5; transform-origin: top center; transform-style: preserve-3d; transition: transform 1.6s cubic-bezier(0.32, 0.04, 0.18, 1); clip-path: polygon(0 0, 100% 0, 50% 100%); background: linear-gradient(180deg, #6b1422 0%, #440912 100%); border-top: 2px solid var(--gold); }
+    body.step-unseal .env-flap { transform: rotateX(172deg); z-index: 1; }
 
-    /* 3D Top Flap */
-    .env-flap {
-      position: absolute;
-      top: 0; left: 0; right: 0; height: 58%;
-      z-index: 5;
-      transform-origin: top center;
-      transform-style: preserve-3d;
-      transition: transform 1.6s cubic-bezier(0.32, 0.04, 0.18, 1);
-      clip-path: polygon(0 0, 100% 0, 50% 100%);
-      background: linear-gradient(180deg, #6b1422 0%, #440912 100%);
-      border-top: 2px solid var(--gold);
-    }
-
-    body.step-unseal .env-flap {
-      transform: rotateX(172deg);
-      z-index: 1;
-    }
-
-    /* Silk Ribbon & Wax Seal */
     .wax-btn {
-      position: absolute;
-      left: 50%; top: 54%;
-      transform: translate(-50%, -50%);
-      z-index: 8;
-      width: 92px; height: 92px;
-      border-radius: 50%;
-      border: 2px solid var(--gold-bright);
+      position: absolute; left: 50%; top: 54%; transform: translate(-50%, -50%); z-index: 8;
+      width: 92px; height: 92px; border-radius: 50%; border: 2px solid var(--gold-bright);
       background: radial-gradient(circle at 35% 30%, #a51d30, #4d0712 75%);
-      color: var(--gold-bright);
-      font-family: 'Cinzel Decorative', serif;
-      font-size: 19px;
-      cursor: pointer;
+      color: var(--gold-bright); font-family: 'Cinzel Decorative', serif; font-size: 19px; cursor: pointer;
       box-shadow: 0 0 0 6px rgba(217, 178, 76, 0.2), 0 14px 30px rgba(0, 0, 0, 0.65);
       transition: transform 0.35s var(--ease), opacity 0.6s ease;
     }
-
     .wax-btn:hover { transform: translate(-50%, -50%) scale(1.08); }
     body.step-unseal .wax-btn { opacity: 0; transform: translate(-50%, -50%) scale(1.3); pointer-events: none; }
 
-    .env-hint {
-      position: absolute;
-      bottom: -44px; left: 0; right: 0;
-      text-align: center;
-      font-family: 'Cinzel Decorative', serif;
-      font-size: 11px; letter-spacing: 0.24em;
-      color: var(--gold-bright);
-      transition: opacity 0.5s ease;
-    }
-
+    .env-hint { position: absolute; bottom: -44px; left: 0; right: 0; text-align: center; font-family: 'Cinzel Decorative', serif; font-size: 11px; letter-spacing: 0.24em; color: var(--gold-bright); transition: opacity 0.5s ease; }
     body.step-unseal .env-hint { opacity: 0; }
 
-    .skip-btn {
-      position: fixed; bottom: 20px; right: 20px; z-index: 80;
-      padding: 8px 14px; border-radius: 999px;
-      border: 1px solid rgba(250, 227, 156, 0.5);
-      background: rgba(20, 3, 6, 0.78); color: var(--gold-bright);
-      font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
-      cursor: pointer; display: none;
-    }
-
+    .skip-btn { position: fixed; bottom: 20px; right: 20px; z-index: 80; padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(250, 227, 156, 0.5); background: rgba(20, 3, 6, 0.78); color: var(--gold-bright); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; display: none; }
     body.step-unseal:not(.opened) .skip-btn { display: block; }
 
-    /* =======================================================
-       MAIN PALACE EXPERIENCE
-       ======================================================= */
+    /* Main Palace */
     .palace-main {
       position: relative; z-index: 10;
-      max-width: 580px; margin: 26px auto;
+      max-width: 640px; margin: 26px auto;
       background: linear-gradient(180deg, #fcf6e8 0%, #f5e6c8 50%, #fcf6e8 100%);
       border: 2px solid var(--gold); border-radius: 28px;
-      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.65);
-      overflow: hidden;
+      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.65); overflow: hidden;
       opacity: 0; transform: translateY(30px) scale(0.96);
       transition: opacity 1.1s var(--ease), transform 1.1s var(--ease);
     }
-
     body.opened .palace-main { opacity: 1; transform: translateY(0) scale(1); }
-    @media (max-width: 600px) { .palace-main { margin: 0; border-radius: 0; border-left: none; border-right: none; } }
+    @media (max-width: 660px) { .palace-main { margin: 0; border-radius: 0; border-left: none; border-right: none; } }
 
-    .royal-banner {
-      background: linear-gradient(180deg, var(--crimson) 0%, #3a070f 100%);
-      color: var(--gold-bright);
-      padding: 24px 20px 18px;
-      text-align: center;
-      border-bottom: 3px solid var(--gold);
+    .royal-banner { background: linear-gradient(180deg, var(--crimson) 0%, #3a070f 100%); color: var(--gold-bright); padding: 24px 20px 18px; text-align: center; border-bottom: 3px solid var(--gold); }
+    .guest-banner { display: inline-block; margin-top: 8px; padding: 5px 14px; border-radius: 999px; border: 1px solid rgba(250, 227, 156, 0.45); font-size: 13px; font-style: italic; color: #fff6df; }
+
+    /* Jharokha Palace Photo Frame with Ken Burns Motion */
+    .jharokha-photo {
+      position: relative;
+      margin: 26px 24px 0;
+      border-radius: 240px 240px 18px 18px;
+      overflow: hidden;
+      border: 2px solid var(--gold);
+      box-shadow: 0 18px 45px rgba(42, 4, 10, 0.35);
+      aspect-ratio: 16 / 10;
     }
 
-    .guest-banner {
-      display: inline-block;
-      margin-top: 8px;
-      padding: 5px 14px;
-      border-radius: 999px;
-      border: 1px solid rgba(250, 227, 156, 0.45);
-      font-size: 13px;
-      font-style: italic;
-      color: #fff6df;
+    .jharokha-photo img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      animation: kenBurns 16s ease-in-out infinite alternate;
+    }
+    @keyframes kenBurns { from { transform: scale(1); } to { transform: scale(1.09); } }
+
+    .photo-scrim {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 45%, rgba(36, 4, 9, 0.84) 100%);
+      display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
+      padding: 20px; color: #fff6df; text-align: center;
     }
 
-    .hero-arch { padding: 34px 22px 28px; text-align: center; }
-
-    .arch-inner {
-      border: 1.5px solid rgba(217, 178, 76, 0.75);
-      border-radius: 230px 230px 20px 20px;
-      padding: 42px 22px 34px;
-      background: radial-gradient(circle at 50% 25%, rgba(255, 255, 255, 0.88), rgba(245, 230, 200, 0.45));
-      box-shadow: inset 0 0 0 7px rgba(92, 16, 27, 0.06);
-    }
-
-    .couple-h1 { font-family: 'Great Vibes', cursive; font-size: clamp(50px, 11vw, 68px); line-height: 1.08; margin: 8px 0; color: var(--crimson); }
-    .date-ribbon { display: inline-block; margin-top: 12px; padding: 9px 24px; border-top: 1.5px solid var(--gold); border-bottom: 1.5px solid var(--gold); font-family: 'Cinzel Decorative', serif; font-size: 13px; letter-spacing: 0.22em; color: var(--crimson); }
+    .couple-h1 { font-family: 'Great Vibes', cursive; font-size: clamp(46px, 10vw, 66px); line-height: 1.05; }
+    .date-ribbon { display: inline-block; margin-top: 10px; padding: 8px 22px; border-top: 1.5px solid var(--gold); border-bottom: 1.5px solid var(--gold); font-family: 'Cinzel Decorative', serif; font-size: 12px; letter-spacing: 0.22em; color: var(--crimson); }
 
     .section { padding: 30px 24px; text-align: center; border-top: 1px solid rgba(217, 178, 76, 0.4); }
     .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.85s var(--ease), transform 0.85s var(--ease); }
@@ -246,41 +149,40 @@
     .sec-title { font-family: 'Cinzel Decorative', serif; font-size: 20px; letter-spacing: 0.14em; color: var(--crimson); margin-bottom: 6px; }
     .sec-sub { font-size: 16px; font-style: italic; color: #6b4b32; margin-bottom: 18px; }
 
-    /* Gold Foil Scratch-Off Medallion */
-    .scratch-wrap {
-      position: relative;
-      width: 240px; height: 110px;
-      margin: 0 auto;
-      border-radius: 18px;
-      overflow: hidden;
-      border: 2px solid var(--gold);
-      background: linear-gradient(135deg, #4b0c16, #2a040a);
-      color: var(--gold-bright);
-      display: grid;
-      place-items: center;
-      user-select: none;
-    }
-
+    /* Gold Foil Scratch-Off */
+    .scratch-wrap { position: relative; width: 240px; height: 110px; margin: 0 auto; border-radius: 18px; overflow: hidden; border: 2px solid var(--gold); background: linear-gradient(135deg, #4b0c16, #2a040a); color: var(--gold-bright); display: grid; place-items: center; user-select: none; }
     .scratch-secret { font-family: 'Cinzel Decorative', serif; font-size: 15px; letter-spacing: 0.12em; padding: 10px; }
     #scratchCanvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; touch-action: none; }
 
-    .cd-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-width: 420px; margin: 0 auto; }
+    .cd-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-width: 440px; margin: 0 auto; }
     .cd-box { background: linear-gradient(180deg, var(--crimson) 0%, #37060e 100%); color: var(--gold-bright); border: 1px solid var(--gold); border-radius: 14px; padding: 14px 6px; }
     .cd-num { font-family: 'Cinzel Decorative', serif; font-size: 24px; font-weight: 700; }
     .cd-lbl { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.85; margin-top: 4px; }
 
-    .events { display: grid; gap: 16px; }
-    .event-card {
-      background: rgba(255, 255, 255, 0.8);
-      border: 1px solid rgba(217, 178, 76, 0.75);
-      border-radius: 18px;
-      padding: 20px 18px;
-      text-align: left;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    /* 3D Flip Ceremony Cards */
+    .flip-grid { display: grid; gap: 16px; perspective: 1200px; }
+    .flip-card { height: 175px; cursor: pointer; position: relative; transform-style: preserve-3d; transition: transform 0.75s var(--ease); }
+    .flip-card.flipped { transform: rotateY(180deg); }
+    .flip-face {
+      position: absolute; inset: 0; backface-visibility: hidden;
+      border-radius: 18px; padding: 20px;
+      border: 1px solid rgba(217, 178, 76, 0.8);
+      display: flex; flex-direction: column; justify-content: center; text-align: left;
     }
-    .event-card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(89, 13, 25, 0.14); }
-    .tag { display: inline-block; font-family: 'Cinzel Decorative', serif; font-size: 10px; letter-spacing: 0.18em; padding: 4px 11px; border-radius: 999px; background: var(--emerald); color: #fbf4e4; margin-bottom: 8px; }
+    .flip-front { background: rgba(255, 255, 255, 0.86); }
+    .flip-back { background: linear-gradient(135deg, var(--crimson), #37060e); color: var(--gold-bright); transform: rotateY(180deg); }
+    .tag { display: inline-block; width: fit-content; font-family: 'Cinzel Decorative', serif; font-size: 10px; letter-spacing: 0.18em; padding: 4px 11px; border-radius: 999px; background: var(--emerald); color: #fbf4e4; margin-bottom: 8px; }
     .ev-name { font-family: 'Cinzel Decorative', serif; font-size: 19px; color: var(--crimson); margin-bottom: 4px; }
+    .flip-hint { font-size: 12px; color: #8c6a3d; margin-top: 8px; font-style: italic; }
+
+    .courtyard-banner {
+      margin-top: 18px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1.5px solid var(--gold);
+      aspect-ratio: 16 / 9;
+    }
+    .courtyard-banner img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     .btn-royal { display: inline-flex; align-items: center; justify-content: center; margin-top: 16px; padding: 13px 26px; border-radius: 999px; border: 1px solid var(--gold); background: linear-gradient(135deg, var(--crimson) 0%, #37060e 100%); color: var(--gold-bright); font-family: 'Cinzel Decorative', serif; font-size: 11px; letter-spacing: 0.18em; text-decoration: none; cursor: pointer; }
     .rsvp-input { width: 100%; padding: 12px 14px; margin-top: 10px; border-radius: 10px; border: 1px solid rgba(217, 178, 76, 0.75); background: rgba(255, 255, 255, 0.9); font-family: inherit; font-size: 16px; outline: none; }
@@ -321,16 +223,20 @@
       <div class="guest-banner" id="guestGreeting">Specially Curated For Our Beloved Guests</div>
     </header>
 
-    <section class="hero-arch">
-      <div class="arch-inner">
-        <div style="font-family:'Cinzel Decorative',serif;font-size:11px;letter-spacing:.26em;color:var(--emerald);">TOGETHER WITH THEIR FAMILIES</div>
+    <div class="jharokha-photo">
+      <img src="/assets/demo2/palace_hero.jpg" alt="Jagmandir Island Palace Udaipur at golden hour" />
+      <div class="photo-scrim">
+        <div style="font-family:'Cinzel Decorative',serif;font-size:10px;letter-spacing:.26em;color:var(--gold-bright);">JAGMANDIR ISLAND PALACE · UDAIPUR</div>
         <h1 class="couple-h1 gold-foil">Aarav &amp; Meera</h1>
-        <p style="font-size:18px;line-height:1.6;max-width:340px;margin:0 auto;">
-          Request the honour of your presence at Jagmandir Island Palace, Udaipur.
-        </p>
-        <div class="date-ribbon">14 · DECEMBER · 2026</div>
       </div>
-    </section>
+    </div>
+
+    <div style="text-align:center;padding:18px 24px 26px;">
+      <p style="font-size:18px;line-height:1.6;max-width:400px;margin:0 auto;">
+        Request the honour of your presence to celebrate our royal union over the shimmering waters of Lake Pichola.
+      </p>
+      <div class="date-ribbon">14 · DECEMBER · 2026</div>
+    </div>
 
     <section class="section reveal">
       <h2 class="sec-title">SCRATCH TO REVEAL MUHURAT</h2>
@@ -353,11 +259,51 @@
 
     <section class="section reveal">
       <h2 class="sec-title">ROYAL CELEBRATIONS</h2>
-      <p class="sec-sub">Two days of heritage, music &amp; lakeside splendour</p>
-      <div class="events">
-        <article class="event-card"><span class="tag">DEC 13 · 11:00 AM</span><h3 class="ev-name">Mehndi Darbar</h3><p>Henna artistry, folk dholak melodies, and chilled thandai by the lakeside arches.</p></article>
-        <article class="event-card"><span class="tag">DEC 13 · 07:30 PM</span><h3 class="ev-name">Sangeet &amp; Sufi Night</h3><p>Choreographed dances, live sitar fusion, and candlelit feasting.</p></article>
-        <article class="event-card"><span class="tag">DEC 14 · 04:30 PM</span><h3 class="ev-name">Baraat &amp; Saat Phere</h3><p>Royal procession followed by sacred sunset pheras over Lake Pichola.</p></article>
+      <p class="sec-sub">Tap any card to flip for dress code &amp; venue details</p>
+      <div class="flip-grid">
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-face flip-front">
+            <span class="tag">DEC 13 · 11:00 AM</span>
+            <h3 class="ev-name">Mehndi Darbar</h3>
+            <p>Henna artistry, folk dholak melodies, and chilled thandai by the lakeside arches.</p>
+            <div class="flip-hint">↻ Tap card for dress code &amp; venue</div>
+          </div>
+          <div class="flip-face flip-back">
+            <h3 style="font-family:'Cinzel Decorative',serif;font-size:18px;margin-bottom:8px;">Courtyard of Mirrors</h3>
+            <p><strong>Dress Code:</strong> Marigold Yellow &amp; Emerald Green</p>
+            <p style="margin-top:6px;"><strong>Highlights:</strong> Live Rajasthani folk &amp; lac bangle bar</p>
+          </div>
+        </div>
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-face flip-front">
+            <span class="tag">DEC 13 · 07:30 PM</span>
+            <h3 class="ev-name">Sangeet &amp; Sufi Night</h3>
+            <p>Choreographed dances, live sitar fusion, and candlelit feasting.</p>
+            <div class="flip-hint">↻ Tap card for dress code &amp; venue</div>
+          </div>
+          <div class="flip-face flip-back">
+            <h3 style="font-family:'Cinzel Decorative',serif;font-size:18px;margin-bottom:8px;">Grand Durbar Hall</h3>
+            <p><strong>Dress Code:</strong> Royal Velvet &amp; Antique Gold</p>
+            <p style="margin-top:6px;"><strong>Highlights:</strong> Sufi qawwali &amp; midnight royal supper</p>
+          </div>
+        </div>
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-face flip-front">
+            <span class="tag">DEC 14 · 04:30 PM</span>
+            <h3 class="ev-name">Baraat &amp; Saat Phere</h3>
+            <p>Royal procession followed by sacred sunset pheras over Lake Pichola.</p>
+            <div class="flip-hint">↻ Tap card for dress code &amp; venue</div>
+          </div>
+          <div class="flip-face flip-back">
+            <h3 style="font-family:'Cinzel Decorative',serif;font-size:18px;margin-bottom:8px;">Jagmandir Pavilion</h3>
+            <p><strong>Dress Code:</strong> Heritage Silk &amp; Pastels</p>
+            <p style="margin-top:6px;"><strong>Note:</strong> Boat transfers depart from Bansi Ghat at 3:45 PM</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="courtyard-banner">
+        <img src="/assets/demo2/mehndi_courtyard.jpg" alt="Rajasthani palace courtyard decorated with marigolds" loading="lazy" />
       </div>
       <a class="btn-royal" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Jagmandir+Island+Palace+Udaipur">View Palace Directions</a>
     </section>
@@ -379,12 +325,9 @@
 
   <script>
     (() => {
-      // Guest personalization via ?guest=Name
       const params = new URLSearchParams(window.location.search);
       const guestParam = params.get('guest');
-      if (guestParam) {
-        document.getElementById('guestGreeting').textContent = `Specially Curated For ${guestParam}`;
-      }
+      if (guestParam) document.getElementById('guestGreeting').textContent = `Specially Curated For ${guestParam}`;
 
       let soundOn = true;
       const audioBtn = document.getElementById('audioBtn');
@@ -427,16 +370,13 @@
 
       document.getElementById('skipBtn').addEventListener('click', finishIntro);
 
-      // Gold Foil Scratch-Off Canvas
+      // Scratch-off
       const sc = document.getElementById('scratchCanvas');
       const sctx = sc.getContext('2d');
       const grad = sctx.createLinearGradient(0, 0, sc.width, sc.height);
       grad.addColorStop(0, '#c69738'); grad.addColorStop(0.5, '#fae39c'); grad.addColorStop(1, '#a87821');
-      sctx.fillStyle = grad;
-      sctx.fillRect(0, 0, sc.width, sc.height);
-      sctx.fillStyle = '#4b0c16';
-      sctx.font = 'bold 13px Georgia';
-      sctx.textAlign = 'center';
+      sctx.fillStyle = grad; sctx.fillRect(0, 0, sc.width, sc.height);
+      sctx.fillStyle = '#4b0c16'; sctx.font = 'bold 13px Georgia'; sctx.textAlign = 'center';
       sctx.fillText('✦ SCRATCH GOLD FOIL ✦', sc.width / 2, sc.height / 2 + 5);
 
       let scratching = false;
@@ -447,9 +387,7 @@
         const x = (pt.clientX - rect.left) * (sc.width / rect.width);
         const y = (pt.clientY - rect.top) * (sc.height / rect.height);
         sctx.globalCompositeOperation = 'destination-out';
-        sctx.beginPath();
-        sctx.arc(x, y, 18, 0, Math.PI * 2);
-        sctx.fill();
+        sctx.beginPath(); sctx.arc(x, y, 18, 0, Math.PI * 2); sctx.fill();
       };
       sc.addEventListener('pointerdown', (e) => { scratching = true; scratchAt(e); });
       window.addEventListener('pointerup', () => scratching = false);
@@ -466,8 +404,7 @@
         document.getElementById('m').textContent = pad(Math.floor((diff % 3600000) / 60000));
         document.getElementById('s').textContent = pad(Math.floor((diff % 60000) / 1000));
       };
-      tick();
-      setInterval(tick, 1000);
+      tick(); setInterval(tick, 1000);
 
       const io = new IntersectionObserver((entries) => {
         entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
@@ -490,14 +427,12 @@
       const ctx = canvas.getContext('2d');
       let W, H;
       const resize = () => { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; };
-      resize();
-      window.addEventListener('resize', resize);
+      resize(); window.addEventListener('resize', resize);
 
-      const embers = Array.from({ length: 48 }, () => ({
+      const embers = Array.from({ length: 46 }, () => ({
         x: Math.random() * window.innerWidth, y: Math.random() * window.innerHeight,
         r: 1 + Math.random() * 2.2, vy: -0.3 - Math.random() * 0.6, vx: (Math.random() - 0.5) * 0.4, a: 0.25 + Math.random() * 0.55
       }));
-
       const bursts = [];
       function spawnBurst(x, y, count) {
         for (let i = 0; i < count; i++) {
@@ -506,7 +441,6 @@
           bursts.push({ x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, life: 1, r: 2 + Math.random() * 3 });
         }
       }
-
       function loop() {
         ctx.clearRect(0, 0, W, H);
         for (const p of embers) {

@@ -29,7 +29,6 @@
     }
 
     body.locked { overflow: hidden; height: 100vh; }
-
     #star-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 65; }
 
     .audio-pill {
@@ -41,36 +40,19 @@
       letter-spacing: 0.12em; cursor: pointer;
     }
 
-    /* =======================================================
-       6.2-SECOND ASTROLABE + HYPER-STARFIELD WARP + TAJ SKYLINE
-       ======================================================= */
+    /* 6.2-Second Astrolabe + Hyper-Starfield Warp */
     #cosmos-stage {
       position: fixed; inset: 0; z-index: 60;
       display: grid; place-items: center;
       background: radial-gradient(circle at center, #141e42 0%, #050813 78%);
       transition: opacity 1.1s var(--ease);
     }
-
     body.opened #cosmos-stage { opacity: 0; visibility: hidden; pointer-events: none; }
 
-    .eclipse-ring {
-      position: absolute; width: 240px; height: 240px; border-radius: 50%;
-      box-shadow: 0 0 90px rgba(230, 193, 122, 0.4), inset 0 0 40px rgba(230, 193, 122, 0.25);
-      opacity: 0; transform: scale(0.4);
-      transition: transform 3.8s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 1.5s var(--ease);
-    }
+    .eclipse-ring { position: absolute; width: 240px; height: 240px; border-radius: 50%; box-shadow: 0 0 90px rgba(230, 193, 122, 0.4), inset 0 0 40px rgba(230, 193, 122, 0.25); opacity: 0; transform: scale(0.4); transition: transform 3.8s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 1.5s var(--ease); }
     body.warp .eclipse-ring { opacity: 1; transform: scale(4.5); }
 
-    .astro-btn {
-      position: relative; z-index: 70;
-      width: 220px; height: 220px; border-radius: 50%;
-      border: none;
-      background: radial-gradient(circle, rgba(17, 24, 46, 0.92), rgba(6, 9, 20, 0.96));
-      cursor: pointer; display: grid; place-items: center;
-      margin: 0 auto 18px;
-      box-shadow: 0 0 50px rgba(230, 193, 122, 0.25);
-      transition: transform 2.2s var(--ease), opacity 1.2s var(--ease);
-    }
+    .astro-btn { position: relative; z-index: 70; width: 220px; height: 220px; border-radius: 50%; border: none; background: radial-gradient(circle, rgba(17, 24, 46, 0.92), rgba(6, 9, 20, 0.96)); cursor: pointer; display: grid; place-items: center; margin: 0 auto 18px; box-shadow: 0 0 50px rgba(230, 193, 122, 0.25); transition: transform 2.2s var(--ease), opacity 1.2s var(--ease); }
     body.warp .astro-btn { transform: scale(1.6); opacity: 0; pointer-events: none; }
 
     .astro-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -83,63 +65,70 @@
     .astro-hint { text-align: center; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); transition: opacity 0.6s ease; }
     body.warp .astro-hint { opacity: 0; }
 
-    .warp-title {
-      position: absolute; text-align: center; opacity: 0; transform: scale(0.75);
-      transition: opacity 1.4s var(--ease) 1.4s, transform 3.2s var(--ease) 1.4s;
-    }
+    .warp-title { position: absolute; text-align: center; opacity: 0; transform: scale(0.75); transition: opacity 1.4s var(--ease) 1.4s, transform 3.2s var(--ease) 1.4s; }
     body.warp .warp-title { opacity: 1; transform: scale(1.08); }
 
-    .skip-btn {
-      position: fixed; bottom: 20px; right: 20px; z-index: 80;
-      padding: 8px 14px; border-radius: 999px;
-      border: 1px solid var(--gold-dim);
-      background: rgba(6, 9, 20, 0.8); color: var(--gold);
-      font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
-      cursor: pointer; display: none;
-    }
+    .skip-btn { position: fixed; bottom: 20px; right: 20px; z-index: 80; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--gold-dim); background: rgba(6, 9, 20, 0.8); color: var(--gold); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; display: none; }
     body.warp:not(.opened) .skip-btn { display: block; }
 
     /* Main Content */
-    .shell {
-      position: relative; z-index: 10;
-      max-width: 840px; margin: 0 auto; padding: 40px 20px 68px;
-      opacity: 0; transform: scale(0.94);
-      transition: opacity 1.3s var(--ease), transform 1.3s var(--ease);
-    }
+    .shell { position: relative; z-index: 10; max-width: 900px; margin: 0 auto; padding: 32px 20px 68px; opacity: 0; transform: scale(0.94); transition: opacity 1.3s var(--ease), transform 1.3s var(--ease); }
     body.opened .shell { opacity: 1; transform: scale(1); }
 
+    /* Widescreen Midnight Palace Hero with Real Photography */
     .hero {
       position: relative;
-      text-align: center; padding: 64px 24px 54px; border-radius: 30px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
-      border: 1px solid var(--gold-dim); backdrop-filter: blur(12px);
+      text-align: center;
+      border-radius: 30px;
+      border: 1px solid var(--gold-dim);
       overflow: hidden;
+      min-height: 520px;
+      display: grid;
+      place-items: center;
+      padding: 58px 24px;
     }
 
+    .hero-bg {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%; object-fit: cover;
+      opacity: 0.52;
+      animation: slowZoom 18s ease-in-out infinite alternate;
+    }
+    @keyframes slowZoom { from { transform: scale(1); } to { transform: scale(1.08); } }
+
+    .hero-scrim {
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at center, rgba(6, 9, 20, 0.45), rgba(6, 9, 20, 0.92) 85%);
+    }
+
+    .hero-inner { position: relative; z-index: 2; }
     .celestial-kicker { font-size: 11px; letter-spacing: 0.34em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
-    .names { font-family: 'Bodoni Moda', serif; font-size: clamp(46px, 9vw, 76px); font-weight: 400; background: linear-gradient(135deg, #fff6df 0%, #e6c17a 55%, #b88b3c 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1.05; }
+    .names { font-family: 'Bodoni Moda', serif; font-size: clamp(46px, 9vw, 78px); font-weight: 400; background: linear-gradient(135deg, #fff6df 0%, #e6c17a 55%, #b88b3c 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1.05; }
     .names span { font-family: 'Pinyon Script', cursive; font-size: 0.85em; margin: 0 8px; }
-    .subtitle { margin: 16px auto 28px; max-width: 460px; font-size: 15px; line-height: 1.75; color: rgba(245, 239, 230, 0.84); font-weight: 300; }
+    .subtitle { margin: 16px auto 28px; max-width: 480px; font-size: 15px; line-height: 1.75; color: rgba(245, 239, 230, 0.88); font-weight: 300; }
 
     .cd-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; max-width: 430px; margin: 0 auto; }
-    .cd-cell { padding: 14px 8px; border-radius: 14px; border: 1px solid var(--gold-dim); background: rgba(6, 9, 20, 0.72); }
+    .cd-cell { padding: 14px 8px; border-radius: 14px; border: 1px solid var(--gold-dim); background: rgba(6, 9, 20, 0.78); backdrop-filter: blur(8px); }
     .cd-num { font-family: 'Bodoni Moda', serif; font-size: 26px; color: var(--gold); }
     .cd-lbl { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.72; margin-top: 4px; }
+    .wish-hint { margin-top: 22px; font-size: 12px; letter-spacing: 0.16em; color: rgba(230, 193, 122, 0.85); text-transform: uppercase; }
 
-    .wish-hint { margin-top: 22px; font-size: 12px; letter-spacing: 0.16em; color: rgba(230, 193, 122, 0.78); text-transform: uppercase; }
-
-    .section { margin-top: 42px; opacity: 0; transform: translateY(28px); transition: opacity 0.85s var(--ease), transform 0.85s var(--ease); }
+    .section { margin-top: 44px; opacity: 0; transform: translateY(28px); transition: opacity 0.85s var(--ease), transform 0.85s var(--ease); }
     .section.in { opacity: 1; transform: translateY(0); }
     .sec-title { text-align: center; font-family: 'Bodoni Moda', serif; font-size: 30px; font-weight: 400; color: var(--gold); margin-bottom: 22px; }
 
-    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
-    .card {
-      padding: 26px 22px; border-radius: 20px;
-      background: rgba(17, 24, 46, 0.78);
-      border: 1px solid var(--gold-dim);
-      transition: transform 0.3s var(--ease), border-color 0.3s ease, box-shadow 0.3s ease;
+    /* Twilight Arch Photo Feature */
+    .arch-feature {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center;
+      padding: 24px; border-radius: 26px;
+      background: rgba(17, 24, 46, 0.78); border: 1px solid var(--gold-dim);
     }
-    .card:hover { transform: translateY(-5px); border-color: var(--gold); box-shadow: 0 18px 36px rgba(230, 193, 122, 0.14); }
+    @media (max-width: 720px) { .arch-feature { grid-template-columns: 1fr; } }
+    .arch-feature img { width: 100%; border-radius: 18px; aspect-ratio: 4 / 3; object-fit: cover; display: block; border: 1px solid var(--gold-dim); }
+
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+    .card { padding: 26px 22px; border-radius: 20px; background: rgba(17, 24, 46, 0.78); border: 1px solid var(--gold-dim); transition: transform 0.3s var(--ease), border-color 0.3s ease; }
+    .card:hover { transform: translateY(-5px); border-color: var(--gold); }
     .card-time { font-size: 11px; letter-spacing: 0.22em; color: var(--gold); text-transform: uppercase; margin-bottom: 8px; }
     .card h3 { font-family: 'Bodoni Moda', serif; font-size: 22px; font-weight: 400; margin-bottom: 8px; }
     .card p { font-size: 14px; line-height: 1.65; color: rgba(245, 239, 230, 0.78); font-weight: 300; }
@@ -155,7 +144,6 @@
   <button class="audio-pill" id="audioBtn" type="button">♪ SOUND: ON</button>
   <button class="skip-btn" id="skipBtn" type="button">Skip Intro →</button>
 
-  <!-- 6.2-Second Cosmic Star-Warp & Eclipse Sequence -->
   <div id="cosmos-stage" role="dialog" aria-label="Celestial Star Warp">
     <div class="eclipse-ring"></div>
     <div class="warp-title">
@@ -177,18 +165,37 @@
 
   <main class="shell">
     <section class="hero" id="skyHero">
-      <div class="celestial-kicker">Under a Thousand Stars · February 19, 2027</div>
-      <h1 class="names">Zayn <span>&amp;</span> Zara</h1>
-      <p class="subtitle">
-        When two constellations align, a lifetime begins. Join us for a starlit evening of vows, music, and celebration at Taj Falaknuma Palace.
-      </p>
-      <div class="cd-row">
-        <div class="cd-cell"><div class="cd-num" id="d">00</div><div class="cd-lbl">Days</div></div>
-        <div class="cd-cell"><div class="cd-num" id="h">00</div><div class="cd-lbl">Hours</div></div>
-        <div class="cd-cell"><div class="cd-num" id="m">00</div><div class="cd-lbl">Mins</div></div>
-        <div class="cd-cell"><div class="cd-num" id="s">00</div><div class="cd-lbl">Secs</div></div>
+      <img class="hero-bg" src="/assets/demo4/celestial_palace.jpg" alt="Taj Falaknuma Palace terrace at midnight" />
+      <div class="hero-scrim"></div>
+      <div class="hero-inner">
+        <div class="celestial-kicker">Under a Thousand Stars · February 19, 2027</div>
+        <h1 class="names">Zayn <span>&amp;</span> Zara</h1>
+        <p class="subtitle">
+          When two constellations align, a lifetime begins. Join us for a starlit evening of vows, music, and celebration at Taj Falaknuma Palace.
+        </p>
+        <div class="cd-row">
+          <div class="cd-cell"><div class="cd-num" id="d">00</div><div class="cd-lbl">Days</div></div>
+          <div class="cd-cell"><div class="cd-num" id="h">00</div><div class="cd-lbl">Hours</div></div>
+          <div class="cd-cell"><div class="cd-num" id="m">00</div><div class="cd-lbl">Mins</div></div>
+          <div class="cd-cell"><div class="cd-num" id="s">00</div><div class="cd-lbl">Secs</div></div>
+        </div>
+        <div class="wish-hint">✦ Tap anywhere in the sky to launch a shooting star ✦</div>
       </div>
-      <div class="wish-hint">✦ Tap anywhere in the sky to launch a shooting star ✦</div>
+    </section>
+
+    <section class="section reveal">
+      <div class="arch-feature">
+        <img src="/assets/demo4/twilight_arch.jpg" alt="Twilight floral arch with glowing candles" loading="lazy" />
+        <div>
+          <div class="celestial-kicker" style="margin-bottom:8px;">HYDERABAD · 2000 FEET ABOVE THE CITY</div>
+          <h2 style="font-family:'Bodoni Moda',serif;font-size:28px;font-weight:400;color:var(--gold);margin-bottom:10px;">
+            The Twilight Mandap
+          </h2>
+          <p style="font-size:15px;line-height:1.75;color:rgba(245,239,230,0.82);font-weight:300;">
+            Cascading white orchids, warm pillar candles, and the first stars of evening — witness our vows as dusk settles over the royal courtyard.
+          </p>
+        </div>
+      </div>
     </section>
 
     <section class="section reveal">
@@ -258,7 +265,6 @@
         warpSpeed = 1;
         finishTimer = setTimeout(finishIntro, 6200);
       });
-
       document.getElementById('skipBtn').addEventListener('click', finishIntro);
 
       const target = new Date('2027-02-19T17:30:00+05:30').getTime();
@@ -270,8 +276,7 @@
         document.getElementById('m').textContent = pad(Math.floor((diff % 3600000) / 60000));
         document.getElementById('s').textContent = pad(Math.floor((diff % 60000) / 1000));
       };
-      tick();
-      setInterval(tick, 1000);
+      tick(); setInterval(tick, 1000);
 
       const io = new IntersectionObserver((entries) => {
         entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
@@ -295,15 +300,11 @@
       const ctx = canvas.getContext('2d');
       let W, H;
       const resize = () => { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; };
-      resize();
-      window.addEventListener('resize', resize);
+      resize(); window.addEventListener('resize', resize);
 
       const stars = Array.from({ length: 160 }, () => ({
-        x: (Math.random() - 0.5) * window.innerWidth,
-        y: (Math.random() - 0.5) * window.innerHeight,
-        z: 0.2 + Math.random() * 0.8,
-        r: 0.7 + Math.random() * 1.6,
-        phase: Math.random() * Math.PI * 2
+        x: (Math.random() - 0.5) * window.innerWidth, y: (Math.random() - 0.5) * window.innerHeight,
+        z: 0.2 + Math.random() * 0.8, r: 0.7 + Math.random() * 1.6, phase: Math.random() * Math.PI * 2
       }));
 
       function draw() {
@@ -311,14 +312,11 @@
         const cx = W / 2, cy = H / 2;
         for (const s of stars) {
           if (warpSpeed > 0) {
-            const prevX = cx + s.x / s.z;
-            const prevY = cy + s.y / s.z;
+            const prevX = cx + s.x / s.z, prevY = cy + s.y / s.z;
             s.z -= 0.024;
             if (s.z <= 0.04) { s.x = (Math.random() - 0.5) * W; s.y = (Math.random() - 0.5) * H; s.z = 1; }
-            const curX = cx + s.x / s.z;
-            const curY = cy + s.y / s.z;
-            ctx.strokeStyle = 'rgba(230, 193, 122, 0.85)';
-            ctx.lineWidth = 1.6;
+            const curX = cx + s.x / s.z, curY = cy + s.y / s.z;
+            ctx.strokeStyle = 'rgba(230, 193, 122, 0.85)'; ctx.lineWidth = 1.6;
             ctx.beginPath(); ctx.moveTo(prevX, prevY); ctx.lineTo(curX, curY); ctx.stroke();
           } else {
             s.phase += 0.02;
@@ -329,8 +327,7 @@
         }
         for (let i = shooters.length - 1; i >= 0; i--) {
           const sh = shooters[i];
-          ctx.strokeStyle = `rgba(230, 193, 122, ${sh.life})`;
-          ctx.lineWidth = 2;
+          ctx.strokeStyle = `rgba(230, 193, 122, ${sh.life})`; ctx.lineWidth = 2;
           ctx.beginPath(); ctx.moveTo(sh.x, sh.y); ctx.lineTo(sh.x - sh.vx * 4.5, sh.y - sh.vy * 4.5); ctx.stroke();
           sh.x += sh.vx; sh.y += sh.vy; sh.life -= 0.03;
           if (sh.life <= 0) shooters.splice(i, 1);
