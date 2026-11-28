@@ -104,6 +104,7 @@
     @media (max-width: 820px) { .hero-sub { margin: 18px auto 26px; } }
 
     .arch-photo {
+      position: relative;
       border-radius: 260px 260px 24px 24px;
       overflow: hidden;
       border: 1px solid rgba(88, 114, 96, 0.28);
@@ -112,6 +113,13 @@
     }
     .arch-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.8s ease; }
     .arch-photo:hover img { transform: scale(1.04); }
+    .arch-badge {
+      position: absolute; bottom: 18px; right: 18px;
+      padding: 8px 14px; border-radius: 999px;
+      background: rgba(25, 43, 34, 0.82); backdrop-filter: blur(8px);
+      color: var(--blush); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+      border: 1px solid rgba(230, 191, 176, 0.4);
+    }
 
     .countdown-strip { display: inline-grid; grid-template-columns: repeat(4, minmax(64px, 1fr)); gap: 10px; padding: 15px 18px; border-radius: 18px; background: var(--forest); color: var(--blush); }
     .cs-val { font-family: 'Playfair Display', serif; font-size: 24px; line-height: 1; }
@@ -124,15 +132,18 @@
       overflow: hidden;
       margin: 24px 0 48px;
       aspect-ratio: 16 / 7;
-      min-height: 240px;
+      min-height: 250px;
     }
-    .editorial-banner img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .editorial-banner img { width: 100%; height: 100%; object-fit: cover; display: block; animation: kenBurnsSlow 18s ease-in-out infinite alternate; }
+    @keyframes kenBurnsSlow { from { transform: scale(1); } to { transform: scale(1.07); } }
     .editorial-overlay {
       position: absolute; inset: 0;
-      background: linear-gradient(90deg, rgba(25, 43, 34, 0.82) 0%, rgba(25, 43, 34, 0.25) 65%, transparent 100%);
+      background: linear-gradient(90deg, rgba(25, 43, 34, 0.86) 0%, rgba(25, 43, 34, 0.3) 68%, transparent 100%);
       display: flex; flex-direction: column; justify-content: center;
-      padding: 36px; color: var(--blush);
+      padding: clamp(20px, 5vw, 42px); color: var(--blush);
     }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.85s var(--ease), transform 0.85s var(--ease); }
+    .reveal.in { opacity: 1; transform: translateY(0); }
 
     .section { padding: 54px 0; }
     .sec-head { text-align: center; margin-bottom: 34px; }
@@ -224,10 +235,11 @@
       </div>
       <div class="arch-photo">
         <img src="/assets/demo3/glasshouse_hero.jpg" alt="Sunlit botanical glasshouse conservatory" />
+        <span class="arch-badge">Jan 22 · 2027</span>
       </div>
     </section>
 
-    <div class="editorial-banner">
+    <div class="editorial-banner reveal">
       <img src="/assets/demo3/garden_table.jpg" alt="Candlelit Goa garden reception table" loading="lazy" />
       <div class="editorial-overlay">
         <div style="font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#f0cab9;margin-bottom:8px;">JANUARY 21–22, 2027</div>
@@ -333,6 +345,11 @@
         document.getElementById('s').textContent = pad(Math.floor((diff % 60000) / 1000));
       };
       tick(); setInterval(tick, 1000);
+
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { threshold: 0.14 });
+      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
 
       document.querySelectorAll('.swatch').forEach((btn) => {
         btn.addEventListener('click', () => {

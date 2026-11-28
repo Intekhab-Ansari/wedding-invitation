@@ -217,6 +217,11 @@
           <button class="btn-gold" type="submit">RSVP Under the Stars</button>
         </form>
         <p id="rsvpOut" style="margin-top:14px; color:var(--gold); font-size:14px;"></p>
+        <div id="songWall" style="margin-top:16px; display:grid; gap:8px; max-width:380px; margin-inline:auto; text-align:left;">
+          <div style="padding:10px 14px; border-radius:12px; background:rgba(6,9,20,0.65); border-left:2px solid var(--gold); font-size:13px;">
+            <strong style="color:var(--gold);">Zayn &amp; Zara:</strong> First dance — <em>"Raabta (Kehte Hain Khuda Ne)"</em> ♪
+          </div>
+        </div>
       </div>
     </section>
 
@@ -291,7 +296,14 @@
       document.getElementById('rsvpForm').addEventListener('submit', (e) => {
         e.preventDefault();
         const name = document.getElementById('guestName').value.trim();
+        const song = document.getElementById('songReq').value.trim();
         document.getElementById('rsvpOut').textContent = `See you under the stars, ${name}!`;
+        if (song) {
+          const item = document.createElement('div');
+          item.style.cssText = 'padding:10px 14px;border-radius:12px;background:rgba(6,9,20,0.65);border-left:2px solid var(--gold);font-size:13px;';
+          item.innerHTML = `<strong style="color:var(--gold);">${name.replace(/</g, '&lt;')}:</strong> <em>"${song.replace(/</g, '&lt;')}"</em> ♪`;
+          document.getElementById('songWall').prepend(item);
+        }
         shooters.push({ x: window.innerWidth * 0.25, y: window.innerHeight * 0.2, vx: 11, vy: 4.5, life: 1 });
         e.target.reset();
       });
