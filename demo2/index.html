@@ -51,72 +51,111 @@
     }
     @keyframes foilShine { to { background-position: 220% center; } }
 
-    /* 6.5-Second Multi-Scene Royal Palace Film Intro */
+    /* 9:16 Framed Royal Gate Stage + 6.5s Film Intro (matching demo1 craft) */
     #envelope-stage {
       position: fixed; inset: 0; z-index: 60;
-      overflow: hidden; background: #1b0206;
+      display: grid; place-items: center;
+      background: #efe2cb;
+      overflow: hidden;
       transition: opacity 1.1s var(--ease);
     }
     body.opened #envelope-stage { opacity: 0; visibility: hidden; pointer-events: none; }
+
+    .gate-frame {
+      position: relative;
+      width: min(100vw, calc(100vh * 390 / 844));
+      width: min(100vw, calc(100dvh * 390 / 844));
+      aspect-ratio: 390 / 844;
+      overflow: hidden;
+      box-shadow: 0 28px 90px rgba(36, 4, 9, 0.45);
+      background: #240409;
+    }
+
+    .gate-bg-arch {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+      transition: transform 3.2s var(--ease);
+    }
+    body.step-unseal .gate-bg-arch { transform: scale(1.12); }
+
+    /* Inner Glowing Film Aperture behind the carved doors */
+    .door-aperture {
+      position: absolute;
+      left: 20%; top: 38%; width: 60%; height: 56%;
+      overflow: hidden;
+      background: radial-gradient(circle, #fff7df, #f0c975);
+      perspective: 1600px;
+    }
 
     .film-scene {
       position: absolute; inset: 0;
       opacity: 0; transform: scale(1.04);
       transition: opacity 1.4s var(--ease), transform 4.5s cubic-bezier(0.2, 0.7, 0.2, 1);
     }
-    .film-scene img { width: 100%; height: 100%; object-fit: cover; display: block; filter: brightness(0.75) saturate(1.12); }
-    .film-scene.scene1 { opacity: 0.4; }
-    body.step-unseal .film-scene.scene1 { opacity: 1; transform: scale(1.24); }
+    .film-scene img { width: 100%; height: 100%; object-fit: cover; display: block; filter: brightness(0.84) saturate(1.12); }
+    .film-scene.scene1 { opacity: 0.9; }
+    body.step-unseal .film-scene.scene1 { opacity: 1; transform: scale(1.26); }
     body.step-scene2 .film-scene.scene1 { opacity: 0; }
     body.step-scene2 .film-scene.scene2 { opacity: 1; transform: scale(1.22); }
 
-    .film-scrim {
-      position: absolute; inset: 0; z-index: 62; pointer-events: none;
-      background: radial-gradient(circle at center, rgba(36, 4, 9, 0.15), rgba(20, 2, 5, 0.85) 88%);
+    /* 3D Swinging Carved Doors (clipped from the exact artwork!) */
+    .arch-door {
+      position: absolute; top: 0; width: 50%; height: 100%;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+      transition: transform 3.1s cubic-bezier(0.32, 0.04, 0.18, 1), filter 3.1s ease;
+      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.45);
     }
+    .arch-door.left { left: 0; transform-origin: 0% 50%; border-right: 1px solid rgba(250, 227, 156, 0.4); }
+    .arch-door.right { right: 0; transform-origin: 100% 50%; border-left: 1px solid rgba(250, 227, 156, 0.4); }
+    .arch-door img {
+      position: absolute; max-width: none;
+      width: 333.33%; height: 178.57%; top: -67.85%;
+      object-fit: cover;
+    }
+    .arch-door.left img { left: -33.33%; }
+    .arch-door.right img { left: -166.66%; }
 
-    .velvet-curtain {
-      position: fixed; top: 0; width: 50%; height: 100%; z-index: 65;
-      background: repeating-linear-gradient(90deg, #590d19 0 28px, #3b060e 28px 56px);
-      box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.75);
-      transition: transform 2.2s cubic-bezier(0.32, 0.04, 0.18, 1);
+    body.step-unseal .arch-door.left { transform: rotateY(-108deg); filter: brightness(0.75); }
+    body.step-unseal .arch-door.right { transform: rotateY(108deg); filter: brightness(0.75); }
+
+    .name-plaque {
+      position: absolute; left: 50%; top: 27.5%; transform: translateX(-50%); z-index: 68;
+      padding: 6px 20px; border-radius: 8px;
+      background: linear-gradient(180deg, rgba(64, 24, 14, 0.92), rgba(38, 12, 8, 0.94));
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      font-family: 'Great Vibes', cursive; font-size: 26px; color: var(--gold-bright);
+      white-space: nowrap; pointer-events: none;
+      transition: opacity 0.8s ease;
     }
-    .velvet-curtain.left { left: 0; border-right: 3px solid var(--gold); }
-    .velvet-curtain.right { right: 0; border-left: 3px solid var(--gold); }
-    body.step-unseal .velvet-curtain.left { transform: translateX(-104%); }
-    body.step-unseal .velvet-curtain.right { transform: translateX(104%); }
+    body.step-unseal .name-plaque { opacity: 0; }
+
+    .wax-btn {
+      position: absolute; left: 50%; top: 76%; transform: translate(-50%, -50%); z-index: 70;
+      padding: 11px 24px; border-radius: 999px;
+      border: 1.5px solid var(--gold-bright);
+      background: linear-gradient(180deg, rgba(72, 24, 14, 0.92), rgba(40, 10, 8, 0.95));
+      color: var(--gold-bright); font-family: 'Cinzel Decorative', serif;
+      font-size: 12px; letter-spacing: 0.2em; cursor: pointer;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
+      transition: transform 0.3s var(--ease), opacity 0.6s ease;
+      white-space: nowrap;
+    }
+    .wax-btn:hover { transform: translate(-50%, -50%) scale(1.06); }
+    body.step-unseal .wax-btn { opacity: 0; pointer-events: none; }
 
     .film-title {
       position: absolute; inset: 0; z-index: 64; display: grid; place-items: center; text-align: center;
-      padding: 24px; pointer-events: none; opacity: 0; transform: translateY(16px);
+      padding: 16px; pointer-events: none; opacity: 0; transform: translateY(14px);
       transition: opacity 1.1s var(--ease), transform 1.1s var(--ease);
     }
-    body.step-unseal .film-title.t1 { opacity: 1; transform: translateY(0); transition-delay: 1.2s; }
+    body.step-unseal .film-title.t1 { opacity: 1; transform: translateY(0); transition-delay: 1.1s; }
     body.step-scene2 .film-title.t1 { opacity: 0; transition-delay: 0s; }
     body.step-scene2 .film-title.t2 { opacity: 1; transform: translateY(0); transition-delay: 0.4s; }
-
-    .seal-center {
-      position: absolute; inset: 0; z-index: 70; display: grid; place-items: center; text-align: center;
-      transition: opacity 0.8s var(--ease), transform 0.9s var(--ease);
-    }
-    body.step-unseal .seal-center { opacity: 0; transform: scale(1.16); pointer-events: none; }
-
-    .seal-box {
-      padding: 34px 28px; border-radius: 24px;
-      background: rgba(36, 4, 9, 0.86); backdrop-filter: blur(12px);
-      border: 1.5px solid var(--gold); box-shadow: 0 28px 70px rgba(0, 0, 0, 0.75);
-      width: min(88vw, 350px); color: var(--gold-bright);
-    }
-
-    .wax-btn {
-      margin: 18px auto 12px; width: 100px; height: 100px; border-radius: 50%;
-      border: 2px solid var(--gold-bright);
-      background: radial-gradient(circle at 35% 30%, #a51d30, #4d0712 75%);
-      color: var(--gold-bright); font-family: 'Cinzel Decorative', serif; font-size: 20px; cursor: pointer;
-      box-shadow: 0 0 0 8px rgba(217, 178, 76, 0.18), 0 14px 30px rgba(0, 0, 0, 0.65);
-      transition: transform 0.3s var(--ease);
-    }
-    .wax-btn:hover { transform: scale(1.08); }
 
     .skip-btn { position: fixed; bottom: 20px; right: 20px; z-index: 80; padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(250, 227, 156, 0.5); background: rgba(20, 3, 6, 0.78); color: var(--gold-bright); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; display: none; }
     body.step-unseal:not(.opened) .skip-btn { display: block; }
@@ -227,32 +266,30 @@
   <button class="audio-pill" id="audioBtn" type="button">♪ SOUND: ON</button>
   <button class="skip-btn" id="skipBtn" type="button">Skip Intro →</button>
 
-  <!-- 6.5-Second Multi-Scene Royal Palace Film Intro -->
-  <div id="envelope-stage" role="dialog" aria-label="Royal Palace Film">
-    <div class="film-scene scene1"><img src="/assets/demo2/palace_hero.jpg" alt="" /></div>
-    <div class="film-scene scene2"><img src="/assets/demo2/mehndi_courtyard.jpg" alt="" /></div>
-    <div class="film-scrim"></div>
-    <div class="film-title t1">
-      <div>
-        <div style="font-family:'Cinzel Decorative',serif;font-size:12px;letter-spacing:.32em;color:var(--gold-bright);">LAKE PICHOLA · UDAIPUR</div>
-        <div style="font-family:'Great Vibes',cursive;font-size:58px;color:#fff6df;text-shadow:0 4px 24px rgba(0,0,0,0.7);">A Royal Celebration</div>
+  <!-- 9:16 Framed Royal Gate Stage + 6.5s Film Intro -->
+  <div id="envelope-stage" role="dialog" aria-label="Royal Palace Gate">
+    <div class="gate-frame">
+      <img class="gate-bg-arch" src="/assets/demo2/royal_gate.jpg" alt="Royal Udaipur Palace Entrance" />
+      <div class="door-aperture">
+        <div class="film-scene scene1"><img src="/assets/demo2/palace_hero.jpg" alt="" /></div>
+        <div class="film-scene scene2"><img src="/assets/demo2/mehndi_courtyard.jpg" alt="" /></div>
+        <div class="film-title t1">
+          <div>
+            <div style="font-family:'Cinzel Decorative',serif;font-size:10px;letter-spacing:.26em;color:var(--gold-bright);">UDAIPUR</div>
+            <div style="font-family:'Great Vibes',cursive;font-size:38px;color:#fff6df;text-shadow:0 3px 16px rgba(0,0,0,0.85);">A Royal Union</div>
+          </div>
+        </div>
+        <div class="film-title t2">
+          <div>
+            <div style="font-family:'Cinzel Decorative',serif;font-size:10px;letter-spacing:.26em;color:var(--gold-bright);">14 DEC 2026</div>
+            <div style="font-family:'Great Vibes',cursive;font-size:40px;color:#fff6df;text-shadow:0 3px 16px rgba(0,0,0,0.85);">Aarav &amp; Meera</div>
+          </div>
+        </div>
+        <div class="arch-door left"><img src="/assets/demo2/royal_gate.jpg" alt="" /></div>
+        <div class="arch-door right"><img src="/assets/demo2/royal_gate.jpg" alt="" /></div>
       </div>
-    </div>
-    <div class="film-title t2">
-      <div>
-        <div style="font-family:'Cinzel Decorative',serif;font-size:12px;letter-spacing:.32em;color:var(--gold-bright);">14 · DECEMBER · 2026</div>
-        <div style="font-family:'Great Vibes',cursive;font-size:62px;color:#fff6df;text-shadow:0 4px 24px rgba(0,0,0,0.7);">Aarav &amp; Meera</div>
-      </div>
-    </div>
-    <div class="velvet-curtain left"></div>
-    <div class="velvet-curtain right"></div>
-    <div class="seal-center">
-      <div class="seal-box">
-        <div style="font-family:'Cinzel Decorative',serif;font-size:10px;letter-spacing:.28em;">SHUBH VIVAH · UDAIPUR</div>
-        <div style="font-family:'Great Vibes',cursive;font-size:46px;margin:6px 0;">Aarav &amp; Meera</div>
-        <button class="wax-btn" id="openBtn" aria-label="Play royal wedding film">A·M</button>
-        <div style="font-family:'Cinzel Decorative',serif;font-size:10px;letter-spacing:.22em;opacity:.9;">TAP SEAL TO BEGIN FILM</div>
-      </div>
+      <div class="name-plaque">Aarav &amp; Meera</div>
+      <button class="wax-btn" id="openBtn" aria-label="Tap to open palace gates">TAP TO OPEN</button>
     </div>
   </div>
 
