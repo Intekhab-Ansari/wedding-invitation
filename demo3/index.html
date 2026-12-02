@@ -41,45 +41,54 @@
       letter-spacing: 0.12em; cursor: pointer;
     }
 
-    /* 6-Second Watercolor Ink-Wash & Parallax Leaf Wipe */
+    /* 6.5-Second Multi-Scene Botanical Film Intro */
     #wash-stage {
       position: fixed; inset: 0; z-index: 60; overflow: hidden;
-      display: grid; place-items: center;
-      background: linear-gradient(155deg, #1b2d24 0%, #273e32 100%);
+      display: grid; place-items: center; background: #14221a;
       transition: opacity 1.1s var(--ease);
     }
     body.opened #wash-stage { opacity: 0; visibility: hidden; pointer-events: none; }
 
-    .watercolor-bloom {
-      position: absolute; width: 120px; height: 120px; border-radius: 50%;
-      background: radial-gradient(circle, #fff9f2 0%, #f7dfd0 48%, rgba(196, 131, 110, 0.85) 78%, transparent 100%);
-      transform: scale(0); opacity: 0;
-      transition: transform 3.8s cubic-bezier(0.2, 0.75, 0.2, 1), opacity 1.2s ease;
+    .bot-scene {
+      position: absolute; inset: 0;
+      opacity: 0; transform: scale(1.03);
+      transition: opacity 1.5s var(--ease), transform 4.6s cubic-bezier(0.2, 0.7, 0.2, 1);
     }
-    body.wash1 .watercolor-bloom { transform: scale(22); opacity: 1; }
+    .bot-scene img { width: 100%; height: 100%; object-fit: cover; display: block; filter: brightness(0.76); }
+    .bot-scene.s1 { opacity: 0.45; }
+    body.wash1 .bot-scene.s1 { opacity: 1; transform: scale(1.24); }
+    body.wash2 .bot-scene.s1 { opacity: 0; }
+    body.wash2 .bot-scene.s2 { opacity: 1; transform: scale(1.22); }
 
-    .leaf-curtain { position: fixed; top: 0; height: 100%; width: 42vw; max-width: 340px; z-index: 63; pointer-events: none; opacity: 0; transition: transform 3.2s var(--ease) 0.8s, opacity 1s ease 0.6s; }
+    .bot-scrim {
+      position: absolute; inset: 0; z-index: 62; pointer-events: none;
+      background: radial-gradient(circle at center, rgba(25, 43, 34, 0.18), rgba(14, 24, 18, 0.78) 90%);
+    }
+
+    .leaf-curtain { position: fixed; top: 0; height: 100%; width: 42vw; max-width: 340px; z-index: 65; pointer-events: none; opacity: 0.95; transition: transform 2.6s var(--ease), opacity 1.2s ease 1.4s; }
     .leaf-curtain.left { left: -40px; }
     .leaf-curtain.right { right: -40px; transform: scaleX(-1); }
-    body.wash1 .leaf-curtain.left { opacity: 0.9; transform: translateX(-110%) scale(1.25); }
-    body.wash1 .leaf-curtain.right { opacity: 0.9; transform: translateX(110%) scaleX(-1) scale(1.25); }
+    body.wash1 .leaf-curtain.left { opacity: 0; transform: translateX(-110%) scale(1.25); }
+    body.wash1 .leaf-curtain.right { opacity: 0; transform: translateX(110%) scaleX(-1) scale(1.25); }
 
     .wash-card {
       position: relative; z-index: 70; text-align: center; padding: 36px 28px;
-      border-radius: 30px; background: rgba(20, 34, 27, 0.88); backdrop-filter: blur(16px);
+      border-radius: 30px; background: rgba(20, 34, 27, 0.85); backdrop-filter: blur(16px);
       border: 1px solid rgba(230, 191, 176, 0.45); width: min(88vw, 360px); color: var(--blush);
       transition: opacity 0.9s var(--ease), transform 1s var(--ease);
     }
-    body.wash1 .wash-card { opacity: 0; transform: scale(0.86); pointer-events: none; }
+    body.wash1 .wash-card { opacity: 0; transform: scale(0.88); pointer-events: none; }
 
     .vine-draw { stroke-dasharray: 320; stroke-dashoffset: 320; animation: drawVine 2.4s var(--ease) forwards; }
     @keyframes drawVine { to { stroke-dashoffset: 0; } }
 
-    .wash-title { position: relative; z-index: 66; text-align: center; color: var(--forest); opacity: 0; transform: translateY(20px); transition: opacity 1.3s var(--ease) 1.4s, transform 1.3s var(--ease) 1.4s; }
-    body.wash1 .wash-title { opacity: 1; transform: translateY(0); }
+    .wash-title { position: absolute; inset: 0; z-index: 66; display: grid; place-items: center; text-align: center; color: #fff8f2; opacity: 0; transform: translateY(16px); transition: opacity 1.1s var(--ease), transform 1.1s var(--ease); pointer-events: none; padding: 24px; }
+    body.wash1 .wash-title.t1 { opacity: 1; transform: translateY(0); transition-delay: 1.0s; }
+    body.wash2 .wash-title.t1 { opacity: 0; transition-delay: 0s; }
+    body.wash2 .wash-title.t2 { opacity: 1; transform: translateY(0); transition-delay: 0.4s; }
 
     .enter-pill { margin-top: 18px; padding: 13px 28px; border-radius: 999px; border: 1px solid #f0cab9; background: linear-gradient(135deg, #c4836e, #a56450); color: #fff; font-size: 11px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; cursor: pointer; }
-    .skip-btn { position: fixed; bottom: 20px; right: 20px; z-index: 80; padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(25, 43, 34, 0.35); background: rgba(255, 255, 255, 0.82); color: var(--forest); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; display: none; }
+    .skip-btn { position: fixed; bottom: 20px; right: 20px; z-index: 80; padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.4); background: rgba(20, 34, 27, 0.8); color: #fff; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; display: none; }
     body.wash1:not(.opened) .skip-btn { display: block; }
 
     /* Vogue Editorial 2-Column Split Layout */
@@ -188,8 +197,10 @@
   <button class="audio-pill" id="audioBtn" type="button">♪ SOUND: ON</button>
   <button class="skip-btn" id="skipBtn" type="button">Skip Intro →</button>
 
-  <div id="wash-stage" role="dialog" aria-label="Botanical Ink Wash Opening">
-    <div class="watercolor-bloom"></div>
+  <div id="wash-stage" role="dialog" aria-label="Botanical Glasshouse Film">
+    <div class="bot-scene s1"><img src="/assets/demo3/glasshouse_hero.jpg" alt="" /></div>
+    <div class="bot-scene s2"><img src="/assets/demo3/garden_table.jpg" alt="" /></div>
+    <div class="bot-scrim"></div>
     <svg class="leaf-curtain left" viewBox="0 0 200 600" fill="none" aria-hidden="true">
       <path d="M20 0 Q130 160 40 320 Q140 460 30 600" stroke="#587260" stroke-width="4" />
       <ellipse cx="95" cy="140" rx="46" ry="20" transform="rotate(-25 95 140)" fill="#3b5745" />
@@ -202,10 +213,17 @@
       <ellipse cx="105" cy="290" rx="52" ry="22" transform="rotate(18 105 290)" fill="#2d4637" />
       <ellipse cx="90" cy="440" rx="48" ry="20" transform="rotate(-18 90 440)" fill="#3b5745" />
     </svg>
-    <div class="wash-title">
-      <div style="font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--sage);">ASSAGAO · GOA</div>
-      <div style="font-family:'Alex Brush',cursive;font-size:60px;color:var(--forest);">Kabir &amp; Ananya</div>
-      <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:18px;color:var(--rosegold);">A Botanical Glasshouse Celebration</div>
+    <div class="wash-title t1">
+      <div>
+        <div style="font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:#f0cab9;">THE CONSERVATORY · GOA</div>
+        <div style="font-family:'Alex Brush',cursive;font-size:60px;text-shadow:0 4px 24px rgba(0,0,0,0.6);">A Garden Romance</div>
+      </div>
+    </div>
+    <div class="wash-title t2">
+      <div>
+        <div style="font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:#f0cab9;">JANUARY 22, 2027</div>
+        <div style="font-family:'Alex Brush',cursive;font-size:64px;text-shadow:0 4px 24px rgba(0,0,0,0.6);">Kabir &amp; Ananya</div>
+      </div>
     </div>
     <div class="wash-card" style="position:absolute;">
       <svg width="96" height="46" viewBox="0 0 96 46" fill="none" aria-hidden="true">
@@ -214,7 +232,7 @@
       </svg>
       <div style="font-family:'Alex Brush',cursive;font-size:50px;color:#f7ded2;line-height:1.05;">Kabir &amp; Ananya</div>
       <div style="font-size:11px;letter-spacing:.28em;text-transform:uppercase;opacity:.85;margin-top:6px;">January 22, 2027 · Goa</div>
-      <button class="enter-pill" id="enterBtn">Unveil Watercolor Garden</button>
+      <button class="enter-pill" id="enterBtn">Play Garden Film</button>
     </div>
   </div>
 
@@ -319,17 +337,18 @@
         } catch {}
       }
 
-      let t1;
+      let t1, t2;
       function finishIntro() {
-        clearTimeout(t1);
-        document.body.classList.add('wash1', 'opened');
+        clearTimeout(t1); clearTimeout(t2);
+        document.body.classList.add('wash1', 'wash2', 'opened');
         document.body.classList.remove('locked');
       }
 
       document.getElementById('enterBtn').addEventListener('click', () => {
         playHarpSuite();
         document.body.classList.add('wash1');
-        t1 = setTimeout(finishIntro, 5800);
+        t1 = setTimeout(() => document.body.classList.add('wash2'), 3600);
+        t2 = setTimeout(finishIntro, 6400);
       });
       document.getElementById('skipBtn').addEventListener('click', finishIntro);
 

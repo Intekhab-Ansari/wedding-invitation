@@ -40,20 +40,31 @@
       letter-spacing: 0.12em; cursor: pointer;
     }
 
-    /* 6.2-Second Astrolabe + Hyper-Starfield Warp */
+    /* 6.5-Second Multi-Scene Starlight Descent Film */
     #cosmos-stage {
       position: fixed; inset: 0; z-index: 60;
-      display: grid; place-items: center;
-      background: radial-gradient(circle at center, #141e42 0%, #050813 78%);
+      display: grid; place-items: center; overflow: hidden;
+      background: #050813;
       transition: opacity 1.1s var(--ease);
     }
     body.opened #cosmos-stage { opacity: 0; visibility: hidden; pointer-events: none; }
 
-    .eclipse-ring { position: absolute; width: 240px; height: 240px; border-radius: 50%; box-shadow: 0 0 90px rgba(230, 193, 122, 0.4), inset 0 0 40px rgba(230, 193, 122, 0.25); opacity: 0; transform: scale(0.4); transition: transform 3.8s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 1.5s var(--ease); }
+    .sky-scene {
+      position: absolute; inset: 0;
+      opacity: 0; transform: scale(1.03);
+      transition: opacity 1.5s var(--ease), transform 4.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+    .sky-scene img { width: 100%; height: 100%; object-fit: cover; display: block; filter: brightness(0.65); }
+    .sky-scene.s1 { opacity: 0.35; }
+    body.warp .sky-scene.s1 { opacity: 0.9; transform: scale(1.25); }
+    body.warp2 .sky-scene.s1 { opacity: 0; }
+    body.warp2 .sky-scene.s2 { opacity: 0.95; transform: scale(1.22); }
+
+    .eclipse-ring { position: absolute; z-index: 63; width: 240px; height: 240px; border-radius: 50%; box-shadow: 0 0 90px rgba(230, 193, 122, 0.45), inset 0 0 40px rgba(230, 193, 122, 0.28); opacity: 0; transform: scale(0.4); transition: transform 3.8s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 1.5s var(--ease); pointer-events: none; }
     body.warp .eclipse-ring { opacity: 1; transform: scale(4.5); }
 
-    .astro-btn { position: relative; z-index: 70; width: 220px; height: 220px; border-radius: 50%; border: none; background: radial-gradient(circle, rgba(17, 24, 46, 0.92), rgba(6, 9, 20, 0.96)); cursor: pointer; display: grid; place-items: center; margin: 0 auto 18px; box-shadow: 0 0 50px rgba(230, 193, 122, 0.25); transition: transform 2.2s var(--ease), opacity 1.2s var(--ease); }
-    body.warp .astro-btn { transform: scale(1.6); opacity: 0; pointer-events: none; }
+    .astro-btn { position: relative; z-index: 70; width: 220px; height: 220px; border-radius: 50%; border: none; background: radial-gradient(circle, rgba(17, 24, 46, 0.92), rgba(6, 9, 20, 0.96)); cursor: pointer; display: grid; place-items: center; margin: 0 auto 18px; box-shadow: 0 0 50px rgba(230, 193, 122, 0.25); transition: transform 1.8s var(--ease), opacity 1s var(--ease); }
+    body.warp .astro-btn { transform: scale(1.5); opacity: 0; pointer-events: none; }
 
     .astro-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
     .ring-outer { transform-origin: 110px 110px; animation: spinCW 24s linear infinite; }
@@ -65,8 +76,10 @@
     .astro-hint { text-align: center; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); transition: opacity 0.6s ease; }
     body.warp .astro-hint { opacity: 0; }
 
-    .warp-title { position: absolute; text-align: center; opacity: 0; transform: scale(0.75); transition: opacity 1.4s var(--ease) 1.4s, transform 3.2s var(--ease) 1.4s; }
-    body.warp .warp-title { opacity: 1; transform: scale(1.08); }
+    .warp-title { position: absolute; inset: 0; z-index: 66; display: grid; place-items: center; text-align: center; opacity: 0; transform: scale(0.85); transition: opacity 1.2s var(--ease), transform 2.4s var(--ease); pointer-events: none; padding: 24px; }
+    body.warp .warp-title.t1 { opacity: 1; transform: scale(1.04); transition-delay: 1.2s; }
+    body.warp2 .warp-title.t1 { opacity: 0; transition-delay: 0s; }
+    body.warp2 .warp-title.t2 { opacity: 1; transform: scale(1.06); transition-delay: 0.4s; }
 
     .skip-btn { position: fixed; bottom: 20px; right: 20px; z-index: 80; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--gold-dim); background: rgba(6, 9, 20, 0.8); color: var(--gold); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; display: none; }
     body.warp:not(.opened) .skip-btn { display: block; }
@@ -144,14 +157,24 @@
   <button class="audio-pill" id="audioBtn" type="button">♪ SOUND: ON</button>
   <button class="skip-btn" id="skipBtn" type="button">Skip Intro →</button>
 
-  <div id="cosmos-stage" role="dialog" aria-label="Celestial Star Warp">
+  <div id="cosmos-stage" role="dialog" aria-label="Celestial Starlight Film">
+    <div class="sky-scene s1"><img src="/assets/demo4/celestial_palace.jpg" alt="" /></div>
+    <div class="sky-scene s2"><img src="/assets/demo4/twilight_arch.jpg" alt="" /></div>
     <div class="eclipse-ring"></div>
-    <div class="warp-title">
-      <div style="font-size:11px;letter-spacing:.34em;color:var(--gold);margin-bottom:8px;">CONSTELLATIONS ALIGN</div>
-      <div style="font-family:'Pinyon Script',cursive;font-size:64px;color:#fff4d8;">Zayn &amp; Zara</div>
+    <div class="warp-title t1">
+      <div>
+        <div style="font-size:11px;letter-spacing:.34em;color:var(--gold);margin-bottom:8px;">TAJ FALAKNUMA PALACE</div>
+        <div style="font-family:'Pinyon Script',cursive;font-size:62px;color:#fff4d8;text-shadow:0 4px 24px rgba(0,0,0,0.75);">Under a Thousand Stars</div>
+      </div>
     </div>
-    <div>
-      <button class="astro-btn" id="astroBtn" aria-label="Begin Celestial Journey">
+    <div class="warp-title t2">
+      <div>
+        <div style="font-size:11px;letter-spacing:.34em;color:var(--gold);margin-bottom:8px;">FEBRUARY 19, 2027</div>
+        <div style="font-family:'Pinyon Script',cursive;font-size:66px;color:#fff4d8;text-shadow:0 4px 24px rgba(0,0,0,0.75);">Zayn &amp; Zara</div>
+      </div>
+    </div>
+    <div style="position:relative;z-index:70;">
+      <button class="astro-btn" id="astroBtn" aria-label="Begin Celestial Film">
         <svg class="astro-svg" viewBox="0 0 220 220" fill="none">
           <circle class="ring-outer" cx="110" cy="110" r="102" stroke="#E6C17A" stroke-width="1" stroke-dasharray="6 8" />
           <circle class="ring-inner" cx="110" cy="110" r="80" stroke="#E6C17A" stroke-width="1.3" stroke-dasharray="30 12" />
@@ -255,11 +278,11 @@
       }
 
       let warpSpeed = 0;
-      let finishTimer;
+      let t1, finishTimer;
       function finishIntro() {
-        clearTimeout(finishTimer);
+        clearTimeout(t1); clearTimeout(finishTimer);
         warpSpeed = 0;
-        document.body.classList.add('warp', 'opened');
+        document.body.classList.add('warp', 'warp2', 'opened');
         document.body.classList.remove('locked');
         document.getElementById('star-canvas').style.zIndex = '40';
       }
@@ -268,7 +291,11 @@
         playCosmosPad();
         document.body.classList.add('warp');
         warpSpeed = 1;
-        finishTimer = setTimeout(finishIntro, 6200);
+        t1 = setTimeout(() => {
+          warpSpeed = 0;
+          document.body.classList.add('warp2');
+        }, 3600);
+        finishTimer = setTimeout(finishIntro, 6500);
       });
       document.getElementById('skipBtn').addEventListener('click', finishIntro);
 
