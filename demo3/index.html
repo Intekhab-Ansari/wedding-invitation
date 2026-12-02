@@ -41,7 +41,7 @@
       letter-spacing: 0.12em; cursor: pointer;
     }
 
-    /* 9:16 Framed Botanical Conservatory Stage + 6.4s Film Intro */
+    /* 9:16 Botanical Kaleidoscope Iris Bloom + 6.3s Film (Distinct from demo1/demo2) */
     #wash-stage {
       position: fixed; inset: 0; z-index: 60; overflow: hidden;
       display: grid; place-items: center; background: #ede3d8;
@@ -57,66 +57,58 @@
       overflow: hidden;
       box-shadow: 0 28px 90px rgba(25, 43, 34, 0.35);
       background: #192b22;
-      transition: transform 2.6s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    body.wash2 .gate-frame { transform: scale(1.68); }
-
-    .gate-bg-arch { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; transition: transform 3.2s var(--ease); }
-    body.wash1 .gate-bg-arch { transform: scale(1.12); }
-
-    .door-aperture {
-      position: absolute; left: 20%; top: 36%; width: 60%; height: 58%;
-      border-radius: 150px 150px 4px 4px;
-      overflow: hidden; background: radial-gradient(circle, #fffaf4, #f2d5c4);
-      box-shadow: inset 0 0 28px 10px rgba(18, 32, 24, 0.45);
-      perspective: 1600px;
     }
 
     .bot-scene {
       position: absolute; inset: 0;
       opacity: 0; transform: scale(1.03);
-      transition: opacity 1.5s var(--ease), transform 4.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+      transition: opacity 1.5s var(--ease), transform 4.8s cubic-bezier(0.2, 0.7, 0.2, 1);
     }
     .bot-scene img { width: 100%; height: 100%; object-fit: cover; display: block; filter: brightness(0.84); }
-    .bot-scene.s1 { opacity: 0.9; }
+    .bot-scene.s0 { opacity: 0.9; transform: scale(1); }
+    body.wash1 .bot-scene.s0 { opacity: 0; transform: scale(1.1); }
     body.wash1 .bot-scene.s1 { opacity: 1; transform: scale(1.24); }
     body.wash2 .bot-scene.s1 { opacity: 0; }
     body.wash2 .bot-scene.s2 { opacity: 1; transform: scale(1.22); }
 
-    .arch-door {
-      position: absolute; top: 0; width: 50%; height: 100%;
-      overflow: hidden; transform-style: preserve-3d; backface-visibility: hidden;
-      transition: transform 3.1s cubic-bezier(0.32, 0.04, 0.18, 1), filter 3.1s ease;
-      box-shadow: inset 0 0 20px rgba(25, 43, 34, 0.35);
+    /* 8-Petal Botanical Kaleidoscope Shutter */
+    .iris-ring {
+      position: absolute; left: 50%; top: 50%; width: 700px; height: 700px;
+      transform: translate(-50%, -50%) rotate(0deg) scale(1);
+      z-index: 65; pointer-events: none;
+      transition: transform 2.8s cubic-bezier(0.3, 0.05, 0.2, 1), opacity 1.4s ease 1.1s;
     }
-    .arch-door.left { left: 0; transform-origin: 0% 50%; border-right: 1px solid rgba(255, 255, 255, 0.45); }
-    .arch-door.right { right: 0; transform-origin: 100% 50%; border-left: 1px solid rgba(255, 255, 255, 0.45); }
-    .arch-door img { position: absolute; max-width: none; width: 333.33%; height: 172.41%; top: -62.06%; object-fit: cover; }
-    .arch-door.left img { left: -33.33%; }
-    .arch-door.right img { left: -166.66%; }
-    body.wash1 .arch-door.left { transform: rotateY(-108deg); filter: brightness(0.8); }
-    body.wash1 .arch-door.right { transform: rotateY(108deg); filter: brightness(0.8); }
+    body.wash1 .iris-ring { transform: translate(-50%, -50%) rotate(85deg) scale(2.4); opacity: 0; }
+    .iris-petal {
+      position: absolute; left: 50%; top: 50%; width: 280px; height: 280px;
+      border-radius: 0 100% 0 100%;
+      background: linear-gradient(135deg, rgba(25, 43, 34, 0.94), rgba(52, 82, 66, 0.9));
+      border: 1px solid rgba(240, 202, 185, 0.45);
+      transform-origin: 0% 100%;
+    }
+
+    .gate-center-card {
+      position: absolute; inset: 0; z-index: 68;
+      display: grid; place-items: center; text-align: center; padding: 24px;
+      transition: opacity 0.8s var(--ease), transform 0.9s var(--ease);
+    }
+    body.wash1 .gate-center-card { opacity: 0; transform: scale(0.88); pointer-events: none; }
 
     .name-plaque {
-      position: absolute; left: 50%; top: 26%; transform: translateX(-50%); z-index: 68;
-      padding: 6px 20px; border-radius: 999px;
-      background: rgba(25, 43, 34, 0.88); backdrop-filter: blur(8px);
-      border: 1px solid rgba(240, 202, 185, 0.7);
-      font-family: 'Alex Brush', cursive; font-size: 28px; color: #f7ded2;
-      white-space: nowrap; pointer-events: none; transition: opacity 0.8s ease;
+      padding: 28px 22px; border-radius: 26px;
+      background: rgba(20, 34, 27, 0.86); backdrop-filter: blur(12px);
+      border: 1px solid rgba(240, 202, 185, 0.65);
+      width: 86%; color: #f7ded2;
     }
-    body.wash1 .name-plaque { opacity: 0; }
 
     .gate-enter-pill {
-      position: absolute; left: 50%; top: 76%; transform: translate(-50%, -50%); z-index: 70;
-      padding: 12px 24px; border-radius: 999px; border: 1px solid #f0cab9;
-      background: rgba(25, 43, 34, 0.9); color: #f7ded2;
-      font-size: 11px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase;
-      cursor: pointer; white-space: nowrap; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
-      transition: transform 0.25s ease, opacity 0.6s ease;
+      margin-top: 16px; padding: 12px 24px; border-radius: 999px;
+      border: 1px solid #f0cab9;
+      background: linear-gradient(135deg, #c4836e, #a56450); color: #fff;
+      font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
+      cursor: pointer; transition: transform 0.25s ease;
     }
-    .gate-enter-pill:hover { transform: translate(-50%, -50%) scale(1.06); }
-    body.wash1 .gate-enter-pill { opacity: 0; pointer-events: none; }
+    .gate-enter-pill:hover { transform: scale(1.06); }
 
     .leaf-curtain { position: fixed; top: 0; height: 100%; width: 42vw; max-width: 340px; z-index: 65; pointer-events: none; opacity: 0.95; transition: transform 2.6s var(--ease), opacity 1.2s ease 1.4s; }
     .leaf-curtain.left { left: -40px; }
@@ -249,29 +241,41 @@
   <button class="audio-pill" id="audioBtn" type="button">♪ SOUND: ON</button>
   <button class="skip-btn" id="skipBtn" type="button">Skip Intro →</button>
 
-  <div id="wash-stage" role="dialog" aria-label="Botanical Glasshouse Entrance">
+  <div id="wash-stage" role="dialog" aria-label="Botanical Kaleidoscope Garden">
     <div class="gate-frame">
-      <img class="gate-bg-arch" src="/assets/demo3/conservatory_gate.jpg" alt="Botanical Glasshouse Conservatory Entrance" />
-      <div class="door-aperture">
-        <div class="bot-scene s1"><img src="/assets/demo3/glasshouse_hero.jpg" alt="" /></div>
-        <div class="bot-scene s2"><img src="/assets/demo3/garden_table.jpg" alt="" /></div>
-        <div class="wash-title t1">
-          <div>
-            <div style="font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:#f0cab9;">ASSAGAO · GOA</div>
-            <div style="font-family:'Alex Brush',cursive;font-size:40px;text-shadow:0 3px 16px rgba(0,0,0,0.75);">Garden Romance</div>
-          </div>
+      <div class="bot-scene s0"><img src="/assets/demo3/conservatory_gate.jpg" alt="" /></div>
+      <div class="bot-scene s1"><img src="/assets/demo3/glasshouse_hero.jpg" alt="" /></div>
+      <div class="bot-scene s2"><img src="/assets/demo3/garden_table.jpg" alt="" /></div>
+      <div class="wash-title t1">
+        <div>
+          <div style="font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:#f0cab9;">ASSAGAO · GOA</div>
+          <div style="font-family:'Alex Brush',cursive;font-size:50px;text-shadow:0 4px 20px rgba(0,0,0,0.8);">Garden Romance</div>
         </div>
-        <div class="wash-title t2">
-          <div>
-            <div style="font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:#f0cab9;">JAN 22, 2027</div>
-            <div style="font-family:'Alex Brush',cursive;font-size:42px;text-shadow:0 3px 16px rgba(0,0,0,0.75);">Kabir &amp; Ananya</div>
-          </div>
-        </div>
-        <div class="arch-door left"><img src="/assets/demo3/conservatory_gate.jpg" alt="" /></div>
-        <div class="arch-door right"><img src="/assets/demo3/conservatory_gate.jpg" alt="" /></div>
       </div>
-      <div class="name-plaque">Kabir &amp; Ananya</div>
-      <button class="gate-enter-pill" id="enterBtn">TAP TO OPEN</button>
+      <div class="wash-title t2">
+        <div>
+          <div style="font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:#f0cab9;">JANUARY 22, 2027</div>
+          <div style="font-family:'Alex Brush',cursive;font-size:54px;text-shadow:0 4px 20px rgba(0,0,0,0.8);">Kabir &amp; Ananya</div>
+        </div>
+      </div>
+      <div class="iris-ring" aria-hidden="true">
+        <div class="iris-petal" style="transform:translate(0,-100%) rotate(0deg);"></div>
+        <div class="iris-petal" style="transform:translate(0,-100%) rotate(45deg);"></div>
+        <div class="iris-petal" style="transform:translate(0,-100%) rotate(90deg);"></div>
+        <div class="iris-petal" style="transform:translate(0,-100%) rotate(135deg);"></div>
+        <div class="iris-petal" style="transform:translate(0,-100%) rotate(180deg);"></div>
+        <div class="iris-petal" style="transform:translate(0,-100%) rotate(225deg);"></div>
+        <div class="iris-petal" style="transform:translate(0,-100%) rotate(270deg);"></div>
+        <div class="iris-petal" style="transform:translate(0,-100%) rotate(315deg);"></div>
+      </div>
+      <div class="gate-center-card">
+        <div class="name-plaque">
+          <div style="font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:#f0cab9;">THE CONSERVATORY</div>
+          <div style="font-family:'Alex Brush',cursive;font-size:44px;margin:6px 0;">Kabir &amp; Ananya</div>
+          <div style="font-size:12px;letter-spacing:.18em;opacity:.85;">ASSAGAO · GOA</div>
+          <button class="gate-enter-pill" id="enterBtn">BLOOM GARDEN</button>
+        </div>
+      </div>
     </div>
   </div>
 
