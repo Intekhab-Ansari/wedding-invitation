@@ -24,7 +24,7 @@
 
     body {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      background: radial-gradient(circle at 50% 0%, #520d18 0%, var(--crimson-deep) 78%);
+      background: #efe2cb;
       color: var(--ink);
       min-height: 100vh;
       overflow-x: hidden;
@@ -164,18 +164,17 @@
     .skip-btn { position: fixed; bottom: 20px; right: 20px; z-index: 80; padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(250, 227, 156, 0.5); background: rgba(20, 3, 6, 0.78); color: var(--gold-bright); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; display: none; }
     body.step-unseal:not(.opened) .skip-btn { display: block; }
 
-    /* Main Palace */
+    /* Main Palace (Mobile-Only Centered Column) */
     .palace-main {
       position: relative; z-index: 10;
-      max-width: 640px; margin: 26px auto;
+      width: 100%; max-width: 430px; margin: 0 auto;
       background: linear-gradient(180deg, #fcf6e8 0%, #f5e6c8 50%, #fcf6e8 100%);
-      border: 2px solid var(--gold); border-radius: 28px;
-      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.65); overflow: hidden;
-      opacity: 0; transform: translateY(30px) scale(0.96);
+      border-left: 1.5px solid var(--gold); border-right: 1.5px solid var(--gold);
+      box-shadow: 0 24px 70px rgba(36, 4, 9, 0.25); overflow: hidden;
+      opacity: 0; transform: translateY(20px);
       transition: opacity 1.1s var(--ease), transform 1.1s var(--ease);
     }
-    body.opened .palace-main { opacity: 1; transform: translateY(0) scale(1); }
-    @media (max-width: 660px) { .palace-main { margin: 0; border-radius: 0; border-left: none; border-right: none; } }
+    body.opened .palace-main { opacity: 1; transform: translateY(0); }
 
     .royal-banner { background: linear-gradient(180deg, var(--crimson) 0%, #3a070f 100%); color: var(--gold-bright); padding: 24px 20px 18px; text-align: center; border-bottom: 3px solid var(--gold); }
     .guest-banner { display: inline-block; margin-top: 8px; padding: 5px 14px; border-radius: 999px; border: 1px solid rgba(250, 227, 156, 0.45); font-size: 13px; font-style: italic; color: #fff6df; }
