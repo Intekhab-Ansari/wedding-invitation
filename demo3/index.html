@@ -57,14 +57,19 @@
       overflow: hidden;
       box-shadow: 0 28px 90px rgba(25, 43, 34, 0.35);
       background: #192b22;
+      transition: transform 2.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
+    body.wash2 .gate-frame { transform: scale(1.68); }
 
     .gate-bg-arch { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; transition: transform 3.2s var(--ease); }
     body.wash1 .gate-bg-arch { transform: scale(1.12); }
 
     .door-aperture {
       position: absolute; left: 20%; top: 36%; width: 60%; height: 58%;
-      overflow: hidden; background: radial-gradient(circle, #fffaf4, #f2d5c4); perspective: 1600px;
+      border-radius: 150px 150px 4px 4px;
+      overflow: hidden; background: radial-gradient(circle, #fffaf4, #f2d5c4);
+      box-shadow: inset 0 0 28px 10px rgba(18, 32, 24, 0.45);
+      perspective: 1600px;
     }
 
     .bot-scene {
